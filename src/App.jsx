@@ -29,6 +29,7 @@ import {
   GitMerge,
   GitPullRequestClosed,
   CircleCheck,
+  Users,
 } from 'lucide-react'
 
 /* ---------------------------------- data ---------------------------------- */
@@ -154,6 +155,24 @@ const projects = [
     stack: ['Rust', 'Anchor', 'Solana', 'SPL Tokens'],
     links: [{ label: 'GitHub', href: 'https://github.com/Yash-arch-ui/BackStop-Protocol' }],
   },
+  {
+    name: 'ArbSwap',
+    tag: 'Managed Market-Making Vault · Solana · Anchor',
+    accent: 'from-cyan-300 to-sky-500',
+    icon: Activity,
+    images: [],
+    summary:
+      'An open, professionally managed market-making vault on Solana — AMM pooled capital with propAMM-style active quoting, built around one hard promise: the price you are quoted is the price you get. A Python high-precision reference, a Rust keeper and an Anchor program all share one bit-exact fixed-point core, and every measured result is reproducible from a pre-registered spec.',
+    points: [
+      'Anchor program with verified Pyth price guards, custody, swap engine, withdrawals and circuit breakers',
+      'Pure fixed-point arb-math crate shared bit-exactly by program, keeper and simulator — no floats on-chain, rounding always favors the vault',
+      'Rust keeper: oracle tick → arb-math → update payload, with direct price replay and update gating',
+      'Python reference generates the golden vectors; pre-registered simulation studies (calibrate → held-out → S1–S5) feed an auto-generated results doc',
+      'Analytics indexer for markouts, LVR and quote-vs-fill gap, plus a Next.js LP/trader/risk dashboard',
+    ],
+    stack: ['Solana', 'Anchor', 'Rust', 'Python', 'Pyth', 'Next.js'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Yash-arch-ui/ArbSwap' }],
+  },
 ]
 
 const openSource = [
@@ -178,8 +197,13 @@ const openSource = [
     tag: 'Local AI Agent · Tether QVAC + WDK · Monad',
     repo: 'https://github.com/portdeveloper/nad-agent',
     summary:
-      "A 100% local AI agent with its own gasless, self-custodial wallet on Monad — powered end-to-end by Tether's stack (QVAC + WDK). No cloud, no API keys for the model, no gas for the user. You type in natural language, a model running on your machine decides what to do, you confirm, and the transaction settles on Monad — sponsored by a paymaster so the wallet pays zero gas.",
+      "A 100% local AI agent with its own gasless, self-custodial wallet on Monad — powered end-to-end by Tether's stack (QVAC + WDK). No cloud, no API keys for the model, no gas for the user. You type in natural language, a model running on your machine decides what to do, you confirm, and the transaction settles on Monad — sponsored by a paymaster so the wallet pays zero gas. My contributions span the wallet-tool layer: NFT read/transfer actions, native tool-schema drift guards, and keeping the built-in tools alive alongside MCP servers.",
     contribs: [
+      { kind: 'PR', num: 120, title: 'Keep built-in wallet tools working with an MCP server connected', href: 'https://github.com/portdeveloper/nad-agent/pull/120', icon: GitMerge, tone: 'text-violet-300' },
+      { kind: 'PR', num: 113, title: 'fix(tools): declare transfer_nft.fromAddress in getToolDefinitions', href: 'https://github.com/portdeveloper/nad-agent/pull/113', icon: GitMerge, tone: 'text-violet-300' },
+      { kind: 'Issue', num: 118, title: 'Connecting an MCP server silently disables every built-in wallet tool', href: 'https://github.com/portdeveloper/nad-agent/issues/118', icon: CircleCheck, tone: 'text-emerald-300' },
+      { kind: 'Issue', num: 112, title: 'getToolDefinitions omits transfer_nft.fromAddress, so native tool-calling cannot express it', href: 'https://github.com/portdeveloper/nad-agent/issues/112', icon: CircleCheck, tone: 'text-emerald-300' },
+      { kind: 'Issue', num: 111, title: 'get_token_balance and get_nfts throw a raw ethers checksum error where every other field refuses', href: 'https://github.com/portdeveloper/nad-agent/issues/111', icon: CircleCheck, tone: 'text-emerald-300' },
       { kind: 'PR', num: 58, title: 'Added get_nfts (read owned NFTs) and an ERC-721 transfer action', href: 'https://github.com/portdeveloper/nad-agent/pull/58', icon: GitMerge, tone: 'text-violet-300' },
     ],
   },
@@ -188,7 +212,10 @@ const openSource = [
     tag: 'Balancer V3 · Open Source',
     repo: 'https://github.com/balancer/balancer-v3-monorepo',
     summary:
-      'Open source work on the Balancer V3 monorepo — extending the protocol’s swap-routing layer and going deep on its vault-centric architecture.',
+      'Open source work on the Balancer V3 monorepo — extending the protocol’s swap-routing layer with a buffer-backed underlying router and going deep on its vault-centric architecture.',
+    contribs: [
+      { kind: 'PR', num: 1666, title: 'Feat/buffer underlying router', href: 'https://github.com/balancer/balancer-v3-monorepo/pull/1666', icon: GitPullRequestClosed, tone: 'text-slate-500' },
+    ],
   },
   {
     name: 'Plexus',
@@ -213,10 +240,21 @@ const openSource = [
     tag: 'Rust · Node Monitoring · Open Source',
     repo: 'https://github.com/portdeveloper/monad-monitor',
     summary:
-      'A Rust tool that monitors Monad nodes over JSON-RPC — head progression, gas prices, block details and tx throughput in real time. I opened an issue to replace the hand-rolled JSON-RPC hex parsing and request-id matching with alloy primitives, then implemented the fix in an open PR.',
+      'A Rust tool that monitors Monad nodes over JSON-RPC — head progression, gas prices, block details and tx throughput in real time. I opened issues to replace the hand-rolled JSON-RPC hex parsing and request-id matching with alloy primitives and to surface the configured network in the TUI header, then implemented the alloy fix in an open PR.',
     contribs: [
+      { kind: 'Issue', num: 62, title: '--network never reaches the TUI: the header badge reads MAINNET whatever was configured', href: 'https://github.com/portdeveloper/monad-monitor/issues/62', icon: CircleCheck, tone: 'text-emerald-300' },
       { kind: 'Issue', num: 51, title: 'Replace hand-rolled JSON-RPC parsing & request matching with alloy', href: 'https://github.com/portdeveloper/monad-monitor/issues/51', icon: CircleDot, tone: 'text-emerald-400' },
       { kind: 'PR', num: 52, title: 'Use alloy types for RPC hex parsing and request matching', href: 'https://github.com/portdeveloper/monad-monitor/pull/52', icon: CircleDot, tone: 'text-emerald-400' },
+    ],
+  },
+  {
+    name: 'Morpho Blue',
+    tag: 'Liquidation Bot · Flashbots · Open Source',
+    repo: 'https://github.com/morpho-org/morpho-blue-liquidation-bot',
+    summary:
+      'Open-source work on Morpho’s reference liquidation bot for Morpho Blue — fixing Flashbots bundle submission so liquidations actually land on-chain: properly encoded calldata and an explicit gasPrice attached to the bundle transaction.',
+    contribs: [
+      { kind: 'PR', num: 115, title: 'fix(flashbots): encode calldata and attach gasPrice to bundle transaction', href: 'https://github.com/morpho-org/morpho-blue-liquidation-bot/pull/115', icon: CircleDot, tone: 'text-emerald-400' },
     ],
   },
 ]
@@ -488,6 +526,22 @@ export default function App() {
                   </p>
                 </div>
               </motion.div>
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                className="group flex items-start gap-4 rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-400/10 via-panel to-panel p-6 transition hover:border-emerald-400/40"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400/30 to-emerald-400/5 text-emerald-300">
+                  <Users size={22} />
+                </span>
+                <div>
+                  <h4 className="text-base font-bold text-emerald-300">Member · BlocSoc IITR</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                    Member of BlocSoc IITR, the blockchain society of IIT Roorkee — contributing to
+                    Plexus, their EIP-7928 block access lists pipeline.
+                  </p>
+                </div>
+              </motion.div>
             </div>
             <h2 className="text-3xl font-bold tracking-tight text-slate-100 sm:text-4xl">
               Selected Work
@@ -744,10 +798,17 @@ export default function App() {
             <Reveal className="lg:col-span-3">
               <div className="h-full rounded-3xl border border-line bg-panel p-8 sm:p-10">
                 <p className="leading-relaxed text-slate-400">
-                  I’m a sophomore at <span className="font-semibold text-slate-200">IIT Roorkee</span>. After
-                  reading DeFi protocols and building on them, my interest has grown into reading{' '}
-                  <span className="font-semibold text-slate-200">DeFi research papers</span> — and I’ve
-                  started working through{' '}
+                  I’m a sophomore at <span className="font-semibold text-slate-200">IIT Roorkee</span>. My
+                  interests sit at the intersection of{' '}
+                  <span className="font-semibold text-slate-200">reading research papers and building on top of them</span> — I
+                  read DeFi research papers for the mechanisms, then turn the margin notes into
+                  protocol code.
+                </p>
+                <p className="mt-5 leading-relaxed text-slate-400">
+                  The security half runs right alongside:{' '}
+                  <span className="font-semibold text-slate-200">DeFi security</span> and{' '}
+                  <span className="font-semibold text-slate-200">smart contract security</span> — working
+                  through{' '}
                   <a
                     href="https://www.damnvulnerabledefi.xyz/"
                     target="_blank"
@@ -756,7 +817,8 @@ export default function App() {
                   >
                     Damn Vulnerable DeFi
                   </a>{' '}
-                  challenges too.
+                  challenges, studying real exploits and post-mortems, and building defensively from
+                  day one.
                 </p>
                 <p className="mt-5 leading-relaxed text-slate-400">
                   Two interests growing alongside:{' '}
