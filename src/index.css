@@ -3,37 +3,81 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Abril Fatface", "Instrument Serif", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
 
-  --color-ink: #05060a;
-  --color-panel: #0b0d14;
-  --color-line: rgba(148, 163, 184, 0.12);
-  --color-accent: #34d399;
-  --color-accent-2: #60a5fa;
-  --color-accent-3: #a78bfa;
+  --color-ink: #0c0c0c;
+  --color-base: #141414;
+  --color-panel: #0f0f0f;
+  --color-card: #171717;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-lime: #c6f432;
+  --color-mute: #8a8a8a;
 }
 
 html {
-  background: var(--color-ink);
+  background: var(--color-base);
+  /* the fixed dock must never cover the element that has keyboard focus */
+  scroll-padding-bottom: 7rem;
+}
+
+/* Tailwind v4 resets buttons to the default cursor */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* one visible, high-contrast focus style for every interactive element */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 body {
-  background: var(--color-ink);
-  color: #e2e8f0;
+  background: var(--color-base);
+  color: #e7e7e7;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+/* faint square grid, like a sheet of graph paper */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* dashed vertical rails used on inner pages */
+.bg-rails {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(12.5% - 1px),
+    rgba(255, 255, 255, 0.05) calc(12.5% - 1px) 12.5%
+  );
+}
+
 ::selection {
-  background: rgba(52, 211, 153, 0.25);
+  background: rgba(198, 244, 50, 0.28);
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #05060a;
+  background: var(--color-base);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #2a2a2a;
   border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
